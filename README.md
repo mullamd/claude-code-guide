@@ -24,7 +24,7 @@ flowchart LR
 | **Start** | | |
 | 01 | [What is Claude Code?](lessons/01-what-is-claude-code.md) | Ready |
 | 02 | [Install and set up](lessons/02-install-and-set-up.md) | Ready |
-| 03 | Your first session | Planned |
+| 03 | [Your first session](lessons/03-your-first-session.md) | Ready |
 | **Work safely** | | |
 | 04 | Permissions | Planned |
 | 05 | CLAUDE.md and memory | Planned |

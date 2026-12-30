@@ -1,0 +1,29 @@
+name: checks
+
+# When does it run?
+on:
+  pull_request:          # every pull request
+  push:
+    branches: [main]     # and after a merge to main
+
+# The workflow can only read the code
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the writing format
+        run: python3 scripts/check_lessons.py lint
+
+  test:
+    needs: lint          # starts only when lint is green
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the lesson parts and the links
+        run: python3 scripts/check_lessons.py test

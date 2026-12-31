@@ -1,5 +1,17 @@
 # Lesson 1: What is Claude Code?
 
+## In one picture
+
+```mermaid
+flowchart LR
+    N[Normal AI chat] --> A1[You ask] --> A2[AI gives text] --> A3[You do the work]
+    K[Claude Code] --> B1[You ask] --> B2[Claude does<br/>the work] --> B3[You check it]
+    classDef you fill:#fff3d6,stroke:#b7791f,color:#1f2933
+    classDef ai fill:#d5ecea,stroke:#0d7a73,color:#1f2933
+    class A1,A3,B1,B3 you
+    class A2,B2 ai
+```
+
 ## What
 
 Claude Code is an AI coding assistant that can **do** the work, not only talk about it. It reads your files, changes them, runs commands and checks the result.
@@ -30,6 +42,10 @@ flowchart LR
     C --> D[3. Verify results]
     D -->|not done| B
     D -->|done| E[You review]
+    classDef you fill:#fff3d6,stroke:#b7791f,color:#1f2933
+    classDef ai fill:#d5ecea,stroke:#0d7a73,color:#1f2933
+    class A,E you
+    class B,C,D ai
 ```
 
 | Step | What happens | Examples |

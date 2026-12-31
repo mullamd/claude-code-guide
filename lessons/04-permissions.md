@@ -1,5 +1,23 @@
 # Lesson 4: Permissions
 
+## In one picture
+
+```mermaid
+flowchart LR
+    A[Claude wants<br/>to do something] --> G[allow<br/>run the tests]
+    A --> Y[ask<br/>push the code]
+    A --> R[deny<br/>delete a stack]
+    G --> G2[It runs]
+    Y --> Y2[You decide]
+    R --> R2[Blocked]
+    classDef go fill:#d5ecea,stroke:#0d7a73,color:#1f2933
+    classDef wait fill:#fff3d6,stroke:#b7791f,color:#1f2933
+    classDef stop fill:#fde2e1,stroke:#c0392b,color:#1f2933
+    class G,G2 go
+    class Y,Y2 wait
+    class R,R2 stop
+```
+
 ## What
 
 **Permissions** decide what Claude Code can do alone, when it must ask you, and what it can never do.
@@ -65,6 +83,12 @@ flowchart LR
     D -->|no| F{allow rule?}
     F -->|yes| G[Runs]
     F -->|no| H[The mode decides]
+    classDef go fill:#d5ecea,stroke:#0d7a73,color:#1f2933
+    classDef wait fill:#fff3d6,stroke:#b7791f,color:#1f2933
+    classDef stop fill:#fde2e1,stroke:#c0392b,color:#1f2933
+    class G go
+    class E wait
+    class C stop
 ```
 
 **Deny always wins**, in every mode.

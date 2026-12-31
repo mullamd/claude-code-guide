@@ -1,5 +1,20 @@
 # Lesson 3: Your first session
 
+## In one picture
+
+```mermaid
+flowchart LR
+    A[1. Explore] --> B[2. Plan]
+    B --> C[3. Small change]
+    C --> D[4. Review and test]
+    D --> E[5. Commit]
+    D -->|not correct| C
+    classDef you fill:#fff3d6,stroke:#b7791f,color:#1f2933
+    classDef ai fill:#d5ecea,stroke:#0d7a73,color:#1f2933
+    class A,B,C ai
+    class D,E you
+```
+
 ## What
 
 A **session** is one conversation with Claude Code in one project folder. You ask, Claude works, and you review.
@@ -11,14 +26,6 @@ A good first session teaches you a safe habit: **understand first, then change, 
 ## How
 
 Follow these five steps. Start small.
-
-```mermaid
-flowchart LR
-    A[1. Explore] --> B[2. Ask for a plan]
-    B --> C[3. Make a small change]
-    C --> D[4. Review and test]
-    D --> E[5. Commit]
-```
 
 ### 1. Explore
 

@@ -82,6 +82,59 @@ There is one special risk, **prompt injection**. A web page or a ticket can cont
 
 ## Example
 
+### Try it: GitHub
+
+```mermaid
+flowchart LR
+    Q["You ask:<br/>Is my pull request green?"] --> C[Claude Code]
+    C <--> M((GitHub<br/>MCP server))
+    M --> R[Repositories]
+    M --> P[Pull requests]
+    M --> A[Actions]
+    M -.->|"change, merge"| X[Not possible<br/>read-only]
+    classDef you fill:#fff3d6,stroke:#b7791f,color:#1f2933
+    classDef ai fill:#d5ecea,stroke:#0d7a73,color:#1f2933
+    classDef stop fill:#fde2e1,stroke:#c0392b,color:#1f2933
+    class Q you
+    class C,M ai
+    class X stop
+```
+
+GitHub hosts its own MCP server. You do not install a program.
+
+**1. Create a token.** In GitHub, open [fine-grained tokens](https://github.com/settings/personal-access-tokens/new). Choose only the repositories you need. Give **read-only** access to Contents, Pull requests and Actions, and set an end date.
+
+**2. Save the token** in an environment variable with the name `GITHUB_PAT`. Never write it in a file that goes to git, and never paste it in the chat.
+
+**3. Create a file** with the name `.mcp.json` in your project folder:
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/readonly",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PAT}",
+        "X-MCP-Toolsets": "repos,pull_requests,actions"
+      }
+    }
+  }
+}
+```
+
+This file has only the **name** of the variable, not the token. So the team can share it in git.
+
+**4. Start Claude Code again**, approve the server, and type `/mcp` to check it. Then you can ask:
+
+```text
+Did the checks pass on my last pull request? If not, explain the error.
+```
+
+There are two locks here: the token is read-only, and the address ends with `/readonly`.
+
+They protect only the MCP server. Claude can still use normal `git` in the terminal, so also use the rules from [lesson 4](04-permissions.md).
+
 ### Try it: AWS and Databricks
 
 ```mermaid
@@ -150,6 +203,7 @@ My project also has its own AI agent. It uses the same idea, but without MCP: th
 ## Learn more
 
 - [Connect Claude Code to tools with MCP](https://code.claude.com/docs/en/mcp)
+- [GitHub MCP server](https://github.com/github/github-mcp-server)
 - [AWS MCP servers](https://github.com/awslabs/mcp)
 - [Databricks managed MCP servers](https://docs.databricks.com/aws/en/agents/mcp-tools/built-in-mcp-services)
 - [MCP website](https://modelcontextprotocol.io)

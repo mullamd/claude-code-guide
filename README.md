@@ -26,7 +26,7 @@ flowchart LR
 | 02 | [Install and set up](lessons/02-install-and-set-up.md) | Ready |
 | 03 | [Your first session](lessons/03-your-first-session.md) | Ready |
 | **Work safely** | | |
-| 04 | Permissions | Planned |
+| 04 | [Permissions](lessons/04-permissions.md) | Ready |
 | 05 | CLAUDE.md and memory | Planned |
 | 06 | Managing context | Planned |
 | **Do more** | | |

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LESSONS = sorted((ROOT / "lessons").glob("*.md"))
-PARTS = ["What", "Why", "How", "Example", "Common problems", "Interview answer"]
+PARTS = ["In one picture", "What", "Why", "How", "Example", "Common problems", "Interview answer"]
 
 
 def without_code(text):
@@ -33,6 +33,8 @@ def lint(path, text):
 
 def test(path, text):
     errors = []
+    if path in LESSONS and "```mermaid" not in text:
+        errors.append("needs a diagram")
     text = without_code(text)
     if path in LESSONS:
         for part in PARTS:

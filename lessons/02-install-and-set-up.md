@@ -1,5 +1,19 @@
 # Lesson 2: Install and set up
 
+## In one picture
+
+```mermaid
+flowchart LR
+    A[1. Install] --> B[2. Sign in]
+    B --> C[3. Check it]
+    C --> D[4. Open your<br/>project folder]
+    D --> E[Ready to work]
+    classDef you fill:#fff3d6,stroke:#b7791f,color:#1f2933
+    classDef ai fill:#d5ecea,stroke:#0d7a73,color:#1f2933
+    class A,B,C,D you
+    class E ai
+```
+
 ## What
 
 Claude Code has different versions for different people. You can choose one, or use more than one.

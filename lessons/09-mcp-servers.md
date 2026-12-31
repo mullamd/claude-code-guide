@@ -82,7 +82,58 @@ There is one special risk, **prompt injection**. A web page or a ticket can cont
 
 ## Example
 
-In my fraud project, I connected Claude to GitLab with MCP. After I merged, I asked "please check". Claude looked at the merge request and the pipeline, and told me the result. I did not copy anything.
+### Try it: AWS and Databricks
+
+```mermaid
+flowchart LR
+    Q["You ask:<br/>Why did the job fail?"] --> C[Claude Code]
+    C --> M1((AWS<br/>MCP server))
+    C --> M2((Databricks<br/>MCP server))
+    M1 --> A1[Glue jobs]
+    M1 --> A2[Athena tables]
+    M2 --> D1[SQL warehouse]
+    M2 --> D2[Unity Catalog<br/>checks the permission]
+    classDef you fill:#fff3d6,stroke:#b7791f,color:#1f2933
+    classDef ai fill:#d5ecea,stroke:#0d7a73,color:#1f2933
+    class Q you
+    class C,M1,M2 ai
+```
+
+**AWS.** AWS Labs has a server for Glue, EMR and Athena. It is **read-only by default**. You need [uv](https://docs.astral.sh/uv/) and an AWS profile:
+
+```bash
+claude mcp add aws-data -- uvx awslabs.aws-dataprocessing-mcp-server@latest
+```
+
+Then you can ask:
+
+```text
+Show the last 5 runs of my Glue job "load_orders" and explain the error.
+```
+
+**Databricks.** Databricks hosts its own MCP servers. You do not install a program. The address for SQL looks like this:
+
+```text
+https://<workspace-hostname>/api/2.0/mcp/sql
+```
+
+You sign in with your Databricks account, and **you see only the data you are allowed to see**. The setup depends on your workspace, so follow the [Databricks guide](https://docs.databricks.com/aws/en/ai-gateway/coding-agent-supported-agents). Then you can ask:
+
+```text
+Which columns in main.sales.orders have NULL values? Use a small sample.
+```
+
+| Safe start | Why |
+|---|---|
+| Use a development account or workspace | A mistake does not touch real data |
+| Use a read-only role | Claude cannot delete or change data |
+| Use a small SQL warehouse and a `LIMIT` | A big query costs money |
+| Do not show customer data | The result goes into the conversation |
+| Add the hook from [lesson 8](08-hooks.md) | A second gate against `DROP` and `DELETE` |
+
+### In my fraud project
+
+I connected Claude to GitLab with MCP. After I merged, I asked "please check". Claude looked at the merge request and the pipeline, and told me the result. I did not copy anything.
 
 My project also has its own AI agent. It uses the same idea, but without MCP: the model gets a few **read-only** tools to look up facts about a payment. It cannot change the decision.
 
@@ -103,6 +154,8 @@ My project also has its own AI agent. It uses the same idea, but without MCP: th
 ## Learn more
 
 - [Connect Claude Code to tools with MCP](https://code.claude.com/docs/en/mcp)
+- [AWS MCP servers](https://github.com/awslabs/mcp)
+- [Databricks managed MCP servers](https://docs.databricks.com/aws/en/agents/mcp-tools/built-in-mcp-services)
 - [MCP website](https://modelcontextprotocol.io)
 
 [Lesson 8](08-hooks.md) · [Back to all lessons](../README.md)

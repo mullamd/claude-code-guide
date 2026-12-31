@@ -91,6 +91,68 @@ Type `/hooks` to see it in the list. Then ask Claude to change a test `.env` fil
 
 ## Example
 
+### Try it: protect AWS and Databricks
+
+A data engineer can delete a lot with one command. This hook stops dangerous commands before they run:
+
+```mermaid
+flowchart LR
+    A[Claude wants to run<br/>a command or SQL] --> H{Hook: is it<br/>dangerous?}
+    H -->|"list, read, SELECT"| B[It can continue]
+    H -->|"delete, destroy, DROP"| C[Blocked]
+    B --> D[AWS]
+    B --> E[Databricks]
+    classDef hook fill:#fff3d6,stroke:#b7791f,color:#1f2933
+    classDef good fill:#d5ecea,stroke:#0d7a73,color:#1f2933
+    classDef stop fill:#fde2e1,stroke:#c0392b,color:#1f2933
+    class H hook
+    class A,B,D,E good
+    class C stop
+```
+
+Save it as `.claude/hooks/protect_cloud.py`:
+
+```python
+import json
+import re
+import sys
+
+DANGEROUS = [
+    r"aws\b.*\bdelete-",               # aws cloudformation delete-stack
+    r"aws\b.*\bs3\s+(rm|rb)\b",        # delete files or a bucket
+    r"databricks\b.*\b(delete|destroy)\b",  # a job, or a whole bundle
+    r"\b(drop|truncate)\s+(table|schema|catalog)\b",
+    r"\bdelete\s+from\b",
+]
+
+data = json.load(sys.stdin)
+request = json.dumps(data.get("tool_input", {})).replace("\\n", " ")
+
+for pattern in DANGEROUS:
+    if re.search(pattern, request, re.IGNORECASE):
+        print("Blocked: this can delete data. A person must do it.", file=sys.stderr)
+        sys.exit(2)
+```
+
+Connect it like the first hook, but with this matcher. It checks terminal commands and MCP tools (lesson 9):
+
+```json
+"matcher": "Bash|PowerShell|mcp__.*"
+```
+
+| Claude wants to run | Result |
+|---|---|
+| `aws s3 ls` | It can continue |
+| `aws cloudformation delete-stack ...` | Blocked |
+| `databricks jobs list` | It can continue |
+| `databricks bundle destroy` | Blocked |
+| `SELECT * FROM sales.orders LIMIT 10` | It can continue |
+| `DROP TABLE sales.orders` | Blocked |
+
+This hook is a helper, not a wall. A command can be written in another way, or hidden inside a script. So also use a **read-only IAM role** in AWS and **read-only permissions in Unity Catalog** in Databricks.
+
+### The same idea in my fraud project
+
 My fraud project uses the same idea in its pipeline: a program checks, not a person's memory.
 
 | Automatic check | What it stops |

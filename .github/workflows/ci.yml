@@ -10,11 +10,9 @@ on:
 permissions:
   contents: read
 
-# The jobs run on my laptop for now, because the GitHub-hosted jobs stay queued.
-# Change this back to ubuntu-24.04 before the repository is public.
 jobs:
   lint:
-    runs-on: [self-hosted, laptop]
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
@@ -23,7 +21,7 @@ jobs:
 
   test:
     needs: lint          # starts only when lint is green
-    runs-on: [self-hosted, laptop]
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7

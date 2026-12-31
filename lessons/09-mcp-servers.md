@@ -147,10 +147,6 @@ My project also has its own AI agent. It uses the same idea, but without MCP: th
 | There are too many servers | Remove the ones you do not use |
 | A normal command can do the same | Use the command. For example, `git` does not need MCP. |
 
-## Interview answer
-
-> "MCP is an open standard that connects AI tools to other systems, like a USB plug. In my project, I connected Claude Code to GitLab, so it could check merge requests and pipelines. For security, I use servers I trust, read-only access where possible, and no secrets in git."
-
 ## Learn more
 
 - [Connect Claude Code to tools with MCP](https://code.claude.com/docs/en/mcp)

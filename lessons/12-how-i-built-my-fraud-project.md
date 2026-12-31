@@ -108,10 +108,6 @@ No payment was lost. Only the page was wrong. **Check the data first, and then f
 | Cloud cost grows quietly | Set a budget, and turn expensive parts off |
 | Public code can show private information | Scan all files, the git history and the pictures first |
 
-## Interview answer
-
-> "I built a real-time fraud platform on AWS with Claude Code as my assistant. I chose the design, approved each plan, reviewed the changes and merged them. Claude helped me write the code, the tests and the documents faster. The most important lesson was to ask for evidence: a test, a log or a real result on AWS."
-
 ## Learn more
 
 - [The whole project in diagrams](https://github.com/mullamd/payment-fraud-platform/blob/main/PROJECT-1-Payment-Fraud-Detection.md)

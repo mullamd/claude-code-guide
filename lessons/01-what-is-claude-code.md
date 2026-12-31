@@ -84,10 +84,6 @@ Then I reviewed the change and merged it. On the next real run, all 1,000 paymen
 | You do not understand the change | Ask it to explain before you accept |
 | Secrets in the project | Never put passwords or keys in your files or in the chat |
 
-## Interview answer
-
-> "Claude Code is an AI coding assistant that works inside my project. It reads the files, makes a change, runs the tests and tries again if something fails. I used it to build a fraud detection project on AWS. I give clear goals, and I review every change before I merge it, because I am responsible for the code."
-
 ## Learn more
 
 - [Overview](https://code.claude.com/docs/en/overview)

@@ -97,10 +97,6 @@ Each rule protects something: small reviews, safe public code, no surprises, and
 | A rule must **never** be broken | CLAUDE.md is only advice. Use a deny rule (lesson 4) or a hook (lesson 8). |
 | There is a password in the file | Remove it and change the password. The file is in git. |
 
-## Interview answer
-
-> "I keep a short CLAUDE.md in each repository with the build commands, the naming rules and the safety rules. It is in git, so the team shares it and reviews it like code. For rules that must never be broken, I do not trust text only. I use permissions, hooks and IAM."
-
 ## Learn more
 
 - [How Claude remembers your project](https://code.claude.com/docs/en/memory)

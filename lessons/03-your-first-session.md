@@ -111,10 +111,6 @@ The plan was the most important step. It showed me that the pipeline files would
 | You want to undo something in AWS or a database | Claude Code cannot rewind it. Check these actions carefully before you say yes. |
 | You start a different task | Use `/clear`, so the old conversation does not mix with the new task |
 
-## Interview answer
-
-> "I start by asking Claude Code to explain the project, because that is safe. Then I ask for a plan before any change. I give one small task at a time, run the tests and read the change myself. When it is correct, I commit it on a feature branch and open a pull request."
-
 ## Learn more
 
 - [Quickstart](https://code.claude.com/docs/en/quickstart)

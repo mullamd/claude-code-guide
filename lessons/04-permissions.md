@@ -125,10 +125,6 @@ The idea is simple: **the harder it is to undo, the more a person must decide.**
 | Claude runs something you did not expect | Check the mode, and add an `ask` or `deny` rule |
 | A blocked command runs in another form | Rules compare text. Protect the system itself too. |
 
-## Interview answer
-
-> "I control Claude Code with modes and rules. I use Plan mode to understand a change first. Safe commands, like tests, are allowed. Pushing code needs my approval, and deleting infrastructure is denied. But rules are not enough, so I also use least-privilege IAM roles and protected branches."
-
 ## Learn more
 
 - [Choose a permission mode](https://code.claude.com/docs/en/permission-modes)

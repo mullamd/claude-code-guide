@@ -179,10 +179,6 @@ A hook is the first gate, on your computer. The pipeline and the IAM role are th
 | Every change is slow | Keep hooks small and fast |
 | The hook came from somebody else | Read it first. It runs on your computer. |
 
-## Interview answer
-
-> "Hooks run my own checks automatically at fixed moments. I use PreToolUse to block a dangerous action and PostToolUse to format the code. The difference from CLAUDE.md is that a hook does not depend on the model. It is a program, so it runs every time."
-
 ## Learn more
 
 - [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide)

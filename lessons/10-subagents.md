@@ -100,10 +100,6 @@ I still used a normal scan script as the main check. **A script finds the same p
 | Claude does not use your subagent | Write a clearer description, or ask for it by name |
 | The answer looks too good | Ask for the file and the line, and check them |
 
-## Interview answer
-
-> "Subagents are helpers with their own context. I use them for large searches and for independent reviews, so the main conversation stays focused. I give a reviewer only read tools. I do not use them for small tasks, because each one costs extra tokens."
-
 ## Learn more
 
 - [Create custom subagents](https://code.claude.com/docs/en/sub-agents)

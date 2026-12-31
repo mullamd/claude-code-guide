@@ -111,10 +111,6 @@ My first question in a project is always a safe one, because it only reads:
 | You are in the wrong account | Type `/login` in Claude Code to change it |
 | Claude does not see your files | You started it in the wrong folder. Open the project folder and start again. |
 
-## Interview answer
-
-> "I use Claude Code in the desktop app, and I can also use it in VS Code or the terminal. I start it inside the project folder, so it works with the correct files and git branch. In a new project, I first ask it to explain the code before I ask for any change."
-
 ## Learn more
 
 - [Quickstart](https://code.claude.com/docs/en/quickstart)

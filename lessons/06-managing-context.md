@@ -83,10 +83,6 @@ After a break, Claude read these files and continued from the correct step.
 | A long log fills the window | Ask only for the lines with errors |
 | You need the old conversation again | Use `/resume` |
 
-## Interview answer
-
-> "The context window is what the model can see at one time. I keep it clean: one task per session, exact file names, and a summary for long work. I store important facts in files, not only in the chat. This gives better answers and a lower cost."
-
 ## Learn more
 
 - [Explore the context window](https://code.claude.com/docs/en/context-window)

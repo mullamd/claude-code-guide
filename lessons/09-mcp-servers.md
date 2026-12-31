@@ -82,6 +82,41 @@ There is one special risk, **prompt injection**. A web page or a ticket can cont
 
 ## Example
 
+### Try it: GitLab
+
+This is the setup from my fraud project.
+
+```mermaid
+flowchart LR
+    U[You merge] --> Q["You ask:<br/>Please check"] --> C[Claude Code]
+    C <--> M((GitLab<br/>MCP server))
+    M --> R[Merge requests]
+    M --> P[Pipelines]
+    C --> A[You get<br/>a short answer]
+    classDef you fill:#fff3d6,stroke:#b7791f,color:#1f2933
+    classDef ai fill:#d5ecea,stroke:#0d7a73,color:#1f2933
+    class U,Q,A you
+    class C,M ai
+```
+
+GitLab hosts its own MCP server. You do not need a token, because you sign in with the browser.
+
+**1. Add the server**, read-only:
+
+```bash
+claude mcp add -s user --transport http GitLab https://gitlab.com/api/v4/mcp --header "X-Gitlab-Mcp-Server-Read-Only: true"
+```
+
+**2. Start Claude Code**, type `/mcp`, choose GitLab and sign in.
+
+**3. Ask a question:**
+
+```text
+I merged my merge request. Is the pipeline on main green?
+```
+
+If it does not connect, check that MCP access is allowed in the settings of your top-level GitLab group.
+
 ### Try it: GitHub
 
 ```mermaid
@@ -100,7 +135,7 @@ flowchart LR
     class X stop
 ```
 
-GitHub hosts its own MCP server. You do not install a program.
+GitHub also hosts its own MCP server. The difference: here you need a token.
 
 **1. Create a token.** In GitHub, open [fine-grained tokens](https://github.com/settings/personal-access-tokens/new). Choose only the repositories you need. Give **read-only** access to Contents, Pull requests and Actions, and set an end date.
 
@@ -186,7 +221,7 @@ Which columns in main.sales.orders have NULL values? Use a small sample.
 
 ### In my fraud project
 
-I connected Claude to GitLab with MCP. After I merged, I asked "please check". Claude looked at the merge request and the pipeline, and told me the result. I did not copy anything.
+I connected Claude to GitLab with MCP, read-only. After I merged, I asked "please check". Claude looked at the merge request and the pipeline, and told me the result. I did not copy anything.
 
 My project also has its own AI agent. It uses the same idea, but without MCP: the model gets a few **read-only** tools to look up facts about a payment. It cannot change the decision.
 
@@ -203,6 +238,7 @@ My project also has its own AI agent. It uses the same idea, but without MCP: th
 ## Learn more
 
 - [Connect Claude Code to tools with MCP](https://code.claude.com/docs/en/mcp)
+- [GitLab MCP server](https://docs.gitlab.com/user/model_context_protocol/mcp_server/)
 - [GitHub MCP server](https://github.com/github/github-mcp-server)
 - [AWS MCP servers](https://github.com/awslabs/mcp)
 - [Databricks managed MCP servers](https://docs.databricks.com/aws/en/agents/mcp-tools/built-in-mcp-services)

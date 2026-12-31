@@ -136,10 +136,6 @@ I never found the exact cause. But the test with my own runner saved time, becau
 | Another person tries to start it | By default, the person needs write access to the repository. Keep it like that. |
 | The review sounds sure, but it is wrong | It is a helper. A person decides. |
 
-## Interview answer
-
-> "I use normal CI for checks that must be the same every time, such as lint and tests. Claude in GitHub Actions can add a first review or a small fix from a comment. The key is a GitHub secret, main is protected, and a person always approves the merge."
-
 ## Learn more
 
 - [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)

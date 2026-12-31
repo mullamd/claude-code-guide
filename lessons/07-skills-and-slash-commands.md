@@ -102,10 +102,6 @@ I had these steps as rules in `CLAUDE.md`. In my next project, I plan to make th
 | The command does not appear | Check the path: `.claude/skills/<name>/SKILL.md` |
 | You found a skill on the internet | Read it first. It gives instructions to Claude, and it can include scripts. |
 
-## Interview answer
-
-> "A skill is a reusable recipe for Claude Code. When a task has the same steps each time, like a check before a release, I write a SKILL.md and keep it in git. The team gets the same process every time. For risky skills, such as a deployment, I allow only a person to start them."
-
 ## Learn more
 
 - [Extend Claude with skills](https://code.claude.com/docs/en/skills)

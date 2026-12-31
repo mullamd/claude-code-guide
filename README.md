@@ -57,7 +57,7 @@ Every lesson starts with a picture. In most pictures, **yellow** is your part an
 
 ## How each lesson works
 
-Every lesson has the same parts: In one picture, What, Why, How, Example, Common problems, Interview answer.
+Every lesson has the same parts: In one picture, What, Why, How, Example, Common problems, Learn more.
 
 ## Good to know
 

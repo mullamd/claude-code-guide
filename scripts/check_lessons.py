@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LESSONS = sorted((ROOT / "lessons").glob("*.md"))
-PARTS = ["In one picture", "What", "Why", "How", "Example", "Common problems", "Interview answer"]
+PARTS = ["In one picture", "What", "Why", "How", "Example", "Common problems", "Learn more"]
 
 
 def without_code(text):
